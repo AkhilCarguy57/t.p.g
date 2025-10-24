@@ -32,7 +32,7 @@ const About = () => {
   return (
     <div className="min-h-screen pt-20">
       {/* Company Description */}
-      <section className="py-16 md:py-24 bg-muted">
+      <section className="py-16 md:py-24 bg-muted relative">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-4xl mx-auto text-center animate-fade-in">
             <h1 className="text-4xl md:text-6xl font-bold mb-6">About The Pert Group</h1>
@@ -46,7 +46,7 @@ const About = () => {
       </section>
 
       {/* Our Story */}
-      <section className="py-16 md:py-24 bg-background">
+      <section className="py-16 md:py-24 bg-background relative section-transition">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
             <div className="animate-fade-in">
@@ -85,7 +85,7 @@ const About = () => {
               <img
                 src={teamPhoto}
                 alt="The Pert Group Team"
-                className="rounded-lg shadow-large w-full h-auto"
+                className="rounded-lg shadow-glow w-full h-auto transition-flow hover:scale-[1.02]"
               />
             </div>
           </div>
@@ -93,7 +93,7 @@ const About = () => {
       </section>
 
       {/* Case Studies */}
-      <section className="py-16 md:py-24 bg-muted">
+      <section className="py-16 md:py-24 bg-muted relative section-transition">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12 md:mb-16">
             <h2 className="text-3xl md:text-5xl font-bold mb-4">Case Studies</h2>
@@ -106,7 +106,7 @@ const About = () => {
             {caseStudies.map((study, index) => (
               <Card
                 key={study.id}
-                className="hover:shadow-large transition-smooth hover:-translate-y-1 animate-fade-in"
+                className="hover:shadow-glow transition-flow hover:-translate-y-2 animate-fade-in glow-border"
                 style={{ animationDelay: `${index * 0.05}s` }}
               >
                 <CardContent className="p-6">
@@ -124,7 +124,7 @@ const About = () => {
       </section>
 
       {/* Values */}
-      <section className="py-16 md:py-24 bg-background">
+      <section className="py-16 md:py-24 bg-background relative section-transition">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12 md:mb-16">
             <h2 className="text-3xl md:text-5xl font-bold mb-4">Our Values</h2>
@@ -137,7 +137,7 @@ const About = () => {
             {values.map((value, index) => (
               <div
                 key={index}
-                className="gradient-card shadow-medium rounded-lg p-8 animate-fade-in"
+                className="gradient-card shadow-medium rounded-lg p-8 animate-fade-in glow-border hover:shadow-glow transition-flow hover:-translate-y-1"
                 style={{ animationDelay: `${index * 0.1}s` }}
               >
                 <h3 className="text-2xl font-semibold mb-3">{value.title}</h3>

@@ -47,7 +47,7 @@ const Services = () => {
   return (
     <div className="min-h-screen pt-20">
       {/* Hero */}
-      <section className="py-16 md:py-24 gradient-hero">
+      <section className="py-16 md:py-24 gradient-hero relative">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <h1 className="text-4xl md:text-6xl font-bold text-primary-foreground mb-6 animate-fade-in">
             Our Services
@@ -59,14 +59,15 @@ const Services = () => {
       </section>
 
       {/* Service Packages */}
-      <section className="py-16 md:py-24 bg-background">
+      <section className="py-16 md:py-24 bg-background relative">
+        <div className="absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-primary via-primary/50 to-transparent pointer-events-none" />
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
             {servicePackages.map((service, index) => (
               <Card
                 key={index}
-                className={`relative hover:shadow-large transition-smooth hover:-translate-y-1 animate-fade-in ${
-                  service.featured ? "border-accent border-2" : ""
+                className={`relative hover:shadow-glow transition-flow hover:-translate-y-2 animate-fade-in glow-border ${
+                  service.featured ? "border-accent border-2 shadow-glow-soft" : ""
                 }`}
                 style={{ animationDelay: `${index * 0.1}s` }}
               >
@@ -93,7 +94,7 @@ const Services = () => {
                   </div>
                   <Button
                     asChild
-                    className="w-full mt-6 shadow-gold"
+                    className="w-full mt-6 shadow-gold hover:shadow-glow transition-flow hover:scale-105"
                     variant={service.featured ? "default" : "outline"}
                   >
                     <Link to="/contact">
@@ -108,7 +109,7 @@ const Services = () => {
       </section>
 
       {/* Additional Services */}
-      <section className="py-16 md:py-24 bg-muted">
+      <section className="py-16 md:py-24 bg-muted relative section-transition">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12 md:mb-16">
             <h2 className="text-3xl md:text-5xl font-bold mb-4">Additional Capabilities</h2>
@@ -130,7 +131,7 @@ const Services = () => {
             ].map((service, index) => (
               <div
                 key={index}
-                className="gradient-card shadow-soft rounded-lg p-6 text-center hover:shadow-medium transition-smooth animate-fade-in"
+                className="gradient-card shadow-soft rounded-lg p-6 text-center hover:shadow-glow transition-flow hover:-translate-y-1 animate-fade-in glow-border"
                 style={{ animationDelay: `${index * 0.05}s` }}
               >
                 <p className="font-medium text-foreground">{service}</p>
@@ -141,7 +142,8 @@ const Services = () => {
       </section>
 
       {/* CTA */}
-      <section className="py-16 md:py-24 gradient-hero">
+      <section className="py-16 md:py-24 gradient-hero relative">
+        <div className="absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-muted via-muted/50 to-transparent pointer-events-none" />
         <div className="container mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <h2 className="text-3xl md:text-5xl font-bold text-primary-foreground mb-6">
             Ready to Get Started?
@@ -149,7 +151,7 @@ const Services = () => {
           <p className="text-lg text-primary-foreground/90 mb-8 max-w-2xl mx-auto">
             Contact us today to discuss how we can help transform your business
           </p>
-          <Button asChild size="lg" className="shadow-gold bg-accent hover:bg-accent/90">
+          <Button asChild size="lg" className="shadow-glow bg-accent hover:bg-accent/90 transition-flow hover:scale-105">
             <Link to="/contact">
               Schedule a Consultation <ArrowRight className="ml-2 w-5 h-5" />
             </Link>

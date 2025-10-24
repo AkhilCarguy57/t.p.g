@@ -74,11 +74,14 @@ const Home = () => {
         </div>
       </section>
 
-      {/* Stats Section */}
-      <StatsSection />
+      {/* Stats Section with transition */}
+      <div className="relative">
+        <div className="absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-primary via-primary/50 to-transparent pointer-events-none" />
+        <StatsSection />
+      </div>
 
       {/* Features Section */}
-      <section className="py-16 md:py-24 bg-background">
+      <section className="py-16 md:py-24 bg-background relative section-transition">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12 md:mb-16">
             <h2 className="text-3xl md:text-5xl font-bold mb-4">Why Choose Us</h2>
@@ -91,10 +94,10 @@ const Home = () => {
             {features.map((feature, index) => (
               <div
                 key={index}
-                className="gradient-card shadow-medium rounded-lg p-8 hover:shadow-large transition-smooth hover:-translate-y-1 animate-fade-in"
+                className="gradient-card shadow-medium rounded-lg p-8 hover:shadow-glow transition-flow hover:-translate-y-2 animate-fade-in glow-border"
                 style={{ animationDelay: `${index * 0.1}s` }}
               >
-                <div className="w-14 h-14 rounded-lg bg-accent/10 flex items-center justify-center mb-6">
+                <div className="w-14 h-14 rounded-lg bg-accent/10 flex items-center justify-center mb-6 shadow-glow-soft">
                   <feature.icon className="w-7 h-7 text-accent" />
                 </div>
                 <h3 className="text-xl font-semibold mb-3">{feature.title}</h3>
@@ -106,7 +109,8 @@ const Home = () => {
       </section>
 
       {/* CTA Section */}
-      <section className="py-16 md:py-24 gradient-hero">
+      <section className="py-16 md:py-24 gradient-hero relative">
+        <div className="absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-background via-background/50 to-transparent pointer-events-none" />
         <div className="container mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <h2 className="text-3xl md:text-5xl font-bold text-primary-foreground mb-6">
             Ready to Transform Your Business?
@@ -114,7 +118,7 @@ const Home = () => {
           <p className="text-lg text-primary-foreground/90 mb-8 max-w-2xl mx-auto">
             Let's discuss how we can help you achieve your goals with innovative solutions
           </p>
-          <Button asChild size="lg" className="shadow-gold bg-accent hover:bg-accent/90">
+          <Button asChild size="lg" className="shadow-glow bg-accent hover:bg-accent/90 transition-flow hover:scale-105">
             <Link to="/contact">
               Contact Us Today <ArrowRight className="ml-2 w-5 h-5" />
             </Link>

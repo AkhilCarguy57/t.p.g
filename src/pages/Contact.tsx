@@ -5,7 +5,7 @@ const Contact = () => {
   return (
     <div className="min-h-screen pt-20">
       {/* Hero */}
-      <section className="py-16 md:py-24 gradient-hero">
+      <section className="py-16 md:py-24 gradient-hero relative">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <h1 className="text-4xl md:text-6xl font-bold text-primary-foreground mb-6 animate-fade-in">
             Get in Touch
@@ -17,11 +17,12 @@ const Contact = () => {
       </section>
 
       {/* Contact Options */}
-      <section className="py-16 md:py-24 bg-background">
+      <section className="py-16 md:py-24 bg-background relative">
+        <div className="absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-primary via-primary/50 to-transparent pointer-events-none" />
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 max-w-6xl mx-auto">
             {/* Contact Form Card */}
-            <Card className="shadow-large animate-fade-in">
+            <Card className="shadow-glow animate-fade-in glow-border transition-flow hover:shadow-glow">
               <CardHeader>
                 <CardTitle className="text-2xl">Send Us a Message</CardTitle>
               </CardHeader>
@@ -47,7 +48,7 @@ const Contact = () => {
             {/* Contact Info & Calendly */}
             <div className="space-y-8 animate-fade-in" style={{ animationDelay: "0.1s" }}>
               {/* Contact Information */}
-              <Card className="shadow-medium">
+              <Card className="shadow-medium glow-border hover:shadow-glow transition-flow">
                 <CardHeader>
                   <CardTitle className="text-2xl">Contact Information</CardTitle>
                 </CardHeader>
@@ -88,7 +89,7 @@ const Contact = () => {
               </Card>
 
               {/* Calendly Card */}
-              <Card className="shadow-medium">
+              <Card className="shadow-medium glow-border hover:shadow-glow transition-flow">
                 <CardHeader>
                   <CardTitle className="text-2xl">Schedule a Call</CardTitle>
                 </CardHeader>
@@ -109,7 +110,7 @@ const Contact = () => {
               </Card>
 
               {/* AI Widget Placeholder */}
-              <Card className="shadow-medium">
+              <Card className="shadow-medium glow-border hover:shadow-glow transition-flow">
                 <CardHeader>
                   <CardTitle className="text-2xl">AI Assistant</CardTitle>
                 </CardHeader>
@@ -130,7 +131,7 @@ const Contact = () => {
       </section>
 
       {/* Business Hours */}
-      <section className="py-16 bg-muted">
+      <section className="py-16 bg-muted relative section-transition">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <h2 className="text-2xl md:text-3xl font-bold mb-8">Business Hours</h2>
           <div className="max-w-md mx-auto space-y-3">
