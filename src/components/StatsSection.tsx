@@ -2,10 +2,10 @@ import AnimatedCounter from "./AnimatedCounter";
 
 const StatsSection = () => {
   const stats = [
-    { value: 15, suffix: "+", label: "Projects Completed" },
-    { value: 15, suffix: "+", label: "Happy Clients" },
-    { value: 700, suffix: "+", label: "Hours Saved" },
-    { value: 100, suffix: "%", label: "Client Satisfaction" },
+    { value: 10, suffix: "+", label: "Businesses Served" },
+    { value: 15, suffix: "+", label: "Client Projects" },
+    { value: 10, suffix: "+", label: "Hours Saved Weekly" },
+    { value: 5, suffix: "x", label: "Average Return" },
   ];
 
   return (
