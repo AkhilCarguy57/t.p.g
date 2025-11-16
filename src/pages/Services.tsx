@@ -1,46 +1,205 @@
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Link } from "react-router-dom";
-import { ArrowRight, Check } from "lucide-react";
+import { 
+  ArrowRight, 
+  Check, 
+  TrendingUp, 
+  Settings, 
+  DollarSign, 
+  ClipboardList, 
+  Globe, 
+  RefreshCw, 
+  Building2, 
+  Users, 
+  Smartphone, 
+  Target, 
+  Phone, 
+  Video, 
+  LayoutDashboard, 
+  Mail, 
+  Bot, 
+  Zap 
+} from "lucide-react";
 
 const Services = () => {
   const servicePackages = [
     {
-      name: "AI Integration & Automation",
-      description:
-        "Transform your operations with intelligent automation and AI-powered solutions.",
+      name: "AI Marketing Ops",
+      description: "Built for service-based businesses ready to scale with systems, automations, and AI.",
       benefits: [
-        "AI strategy development and roadmap",
-        "Custom AI model development",
-        "Process automation implementation",
-        "AI chatbots and virtual assistants",
+        "AI-powered marketing automation",
+        "Lead generation optimization",
+        "Campaign performance tracking",
+        "ROI-driven marketing strategies",
       ],
-      icon: "🤖",
+      icon: TrendingUp,
     },
     {
-      name: "Digital Transformation",
-      description:
-        "Modernize your business with comprehensive digital transformation strategies.",
+      name: "AI Service Ops",
+      description: "Streamline your service delivery with intelligent automation and AI support.",
       benefits: [
-        "Digital strategy consulting",
-        "Cloud migration and optimization",
-        "Legacy system modernization",
-        "Digital workflow optimization",
+        "Service workflow automation",
+        "Client communication optimization",
+        "Quality assurance systems",
+        "Performance monitoring",
       ],
-      icon: "🚀",
+      icon: Settings,
+    },
+    {
+      name: "AI Financial Ops",
+      description: "Automate financial processes and gain insights with AI-powered financial management.",
+      benefits: [
+        "Automated invoicing and billing",
+        "Financial reporting and analytics",
+        "Expense tracking and management",
+        "Cash flow optimization",
+      ],
+      icon: DollarSign,
+    },
+    {
+      name: "AI Admin Ops",
+      description: "Eliminate administrative busywork with smart AI-powered systems.",
+      benefits: [
+        "Document management automation",
+        "Scheduling and calendar optimization",
+        "Data entry and processing",
+        "Administrative task automation",
+      ],
+      icon: ClipboardList,
+    },
+    {
+      name: "AI Website Assistant",
+      description: "Turn your website into a lead generation machine with a built-in AI agent that engages visitors, captures data, and drives conversions.",
+      benefits: [
+        "24/7 visitor engagement",
+        "Intelligent lead capture",
+        "Branded AI conversations",
+        "Automatic conversion tracking",
+      ],
+      icon: Globe,
       featured: true,
     },
     {
-      name: "Business Solutions & Consulting",
-      description:
-        "Comprehensive consulting services to drive growth and operational excellence.",
+      name: "CRM Database Reactivation",
+      description: "We revive old leads and contacts sitting in your CRM through personalized cold outreach using AI-powered SMS messages, emails, DMs, and voice agents.",
       benefits: [
-        "Business process optimization",
-        "Data analytics and insights",
-        "Change management support",
-        "Technology training and enablement",
+        "AI-powered personalized outreach",
+        "Multi-channel communication",
+        "Lead reactivation campaigns",
+        "ROI recovery optimization",
       ],
-      icon: "💼",
+      icon: RefreshCw,
+    },
+    {
+      name: "Business Infrastructure",
+      description: "We design custom AI-powered business systems to help organize and run your business operations. These are built to fit your workflows and remove busywork.",
+      benefits: [
+        "Custom workflow design",
+        "System integration",
+        "Process optimization",
+        "Scalable infrastructure",
+      ],
+      icon: Building2,
+    },
+    {
+      name: "Client Onboarding Flow",
+      description: "We automate the full client onboarding process — from meeting booked to signed contract — including forms, emails, folders, invoices, and welcome sequences.",
+      benefits: [
+        "End-to-end automation",
+        "Professional onboarding experience",
+        "Document management",
+        "Welcome sequence automation",
+      ],
+      icon: Users,
+    },
+    {
+      name: "Social Media Automation",
+      description: "We build a full content pipeline that automates content creation, scheduling, approval workflows, and automatic posting.",
+      benefits: [
+        "Automated content creation",
+        "Smart scheduling systems",
+        "Approval workflow automation",
+        "Cross-platform posting",
+      ],
+      icon: Smartphone,
+    },
+    {
+      name: "AI Inbound Growth Engine",
+      description: "We create smart lead funnels using custom forms, automations, and CRM flows to turn traffic into leads. Every click is captured, sorted, and followed up — automatically.",
+      benefits: [
+        "Smart lead capture forms",
+        "Automated lead sorting",
+        "Intelligent follow-up sequences",
+        "Conversion optimization",
+      ],
+      icon: Target,
+    },
+    {
+      name: "AI Outbound Growth Engine",
+      description: "We launch a full outbound system with cold email flows, cold call AI agents, lead scraping, and CRM integration. Find leads, contact them, and book calls at scale.",
+      benefits: [
+        "AI cold calling agents",
+        "Automated email sequences",
+        "Lead generation systems",
+        "CRM integration",
+      ],
+      icon: Phone,
+    },
+    {
+      name: "AI Video Repurposing",
+      description: "We turn your internal docs, SOPs, and content into AI-generated videos — so training, marketing, and internal ops are easier to digest and share.",
+      benefits: [
+        "Content-to-video conversion",
+        "Training video automation",
+        "Branded video creation",
+        "Multi-format distribution",
+      ],
+      icon: Video,
+    },
+    {
+      name: "Productivity System",
+      description: "We build you a custom personal dashboard to manage tasks, reminders, and projects — with smart forms, follow-ups, and automations.",
+      benefits: [
+        "Custom productivity dashboard",
+        "Smart task management",
+        "Automated reminders",
+        "Project tracking systems",
+      ],
+      icon: LayoutDashboard,
+    },
+    {
+      name: "Email Management",
+      description: "We create a system that automatically sorts, prioritizes, and filters your inbox — sending alerts only for what matters.",
+      benefits: [
+        "Intelligent email sorting",
+        "Priority-based filtering",
+        "Smart notification system",
+        "Time-saving automation",
+      ],
+      icon: Mail,
+    },
+    {
+      name: "AI Virtual Assistant",
+      description: "Your new assistant never sleeps. We build an AI to help with admin, research, customer service, and reports — customized to how you work.",
+      benefits: [
+        "24/7 AI assistance",
+        "Customized to your workflow",
+        "Multi-task automation",
+        "Intelligent reporting",
+      ],
+      icon: Bot,
+    },
+    {
+      name: "Workflow Automations",
+      description: "We automate the exact processes that waste your time, from scheduling & meetings, to research & reporting, so you can stay focused on what matters.",
+      benefits: [
+        "Custom process automation",
+        "Meeting and scheduling automation",
+        "Research automation",
+        "Report generation",
+      ],
+      icon: Zap,
     },
   ];
 
@@ -50,7 +209,7 @@ const Services = () => {
       <section className="py-16 md:py-24 gradient-hero relative">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <h1 className="text-4xl md:text-6xl font-bold text-primary-foreground mb-6 animate-fade-in">
-            Our Services
+            Our <span className="text-shine">Services</span>
           </h1>
           <p className="text-lg md:text-xl text-primary-foreground/90 max-w-3xl mx-auto animate-fade-in">
             Comprehensive solutions designed to drive innovation, efficiency, and growth
@@ -60,90 +219,65 @@ const Services = () => {
 
       {/* Service Packages */}
       <section className="py-16 md:py-24 bg-background relative">
-        <div className="absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-primary via-primary/50 to-transparent pointer-events-none" />
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-            {servicePackages.map((service, index) => (
-              <Card
-                key={index}
-                className={`relative hover:shadow-glow transition-flow hover:-translate-y-2 animate-fade-in glow-border ${
-                  service.featured ? "border-accent border-2 shadow-glow-soft" : ""
-                }`}
-                style={{ animationDelay: `${index * 0.1}s` }}
-              >
-                {service.featured && (
-                  <div className="absolute -top-4 left-1/2 transform -translate-x-1/2">
-                    <span className="bg-accent text-accent-foreground text-sm font-semibold px-4 py-1 rounded-full shadow-gold">
-                      Most Popular
-                    </span>
-                  </div>
-                )}
-                <CardHeader className="text-center pb-8 pt-10">
-                  <div className="text-5xl mb-4">{service.icon}</div>
-                  <CardTitle className="text-2xl mb-3">{service.name}</CardTitle>
-                  <p className="text-muted-foreground">{service.description}</p>
-                </CardHeader>
-                <CardContent className="space-y-4">
-                  <div className="space-y-3">
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-10 max-w-7xl mx-auto">
+            {servicePackages.slice(0, 3).map((service, index) => {
+              const IconComponent = service.icon;
+              return (
+                <Card
+                  key={index}
+                  className={`relative hover:shadow-elegant transition-flow hover:-translate-y-2 animate-fade-in glow-border-enhanced glossy hover-lift sparkle ${
+                    service.featured ? "border-accent border-2 shadow-shimmer" : ""
+                  }`}
+                  style={{ animationDelay: `${index * 0.1}s` }}
+                >
+                  {service.featured && (
+                    <div className="absolute -top-4 left-1/2 transform -translate-x-1/2 z-10">
+                      <span className="gradient-gold-shine text-accent-foreground text-sm font-semibold px-4 py-1 rounded-full shadow-shimmer glossy shimmer relative overflow-hidden">
+                        <span className="relative z-10">Most Popular</span>
+                      </span>
+                    </div>
+                  )}
+                  <CardHeader className="text-center pb-10 pt-12">
+                    <div className="mb-8 inline-flex items-center justify-center">
+                      <IconComponent 
+                        className="w-20 h-20 text-accent drop-shadow-lg" 
+                        strokeWidth={1.5}
+                        style={{
+                          filter: 'drop-shadow(0 4px 12px hsl(45 42% 51% / 0.3))',
+                        }}
+                      />
+                    </div>
+                    <CardTitle className="text-3xl mb-4">{service.name}</CardTitle>
+                    <p className="text-muted-foreground text-base">{service.description}</p>
+                  </CardHeader>
+                <CardContent className="space-y-5 px-8 pb-8">
+                  <div className="space-y-4">
                     {service.benefits.map((benefit, idx) => (
                       <div key={idx} className="flex items-start space-x-3">
-                        <Check className="w-5 h-5 text-accent flex-shrink-0 mt-0.5" />
-                        <span className="text-sm text-foreground">{benefit}</span>
+                        <Check className="w-6 h-6 text-accent flex-shrink-0 mt-0.5" />
+                        <span className="text-base text-foreground">{benefit}</span>
                       </div>
                     ))}
                   </div>
-                  <Button
-                    asChild
-                    className="w-full mt-6 shadow-gold hover:shadow-glow transition-flow hover:scale-105"
-                    variant={service.featured ? "default" : "outline"}
-                  >
-                    <Link to="/contact">
-                      Learn More <ArrowRight className="ml-2 w-4 h-4" />
-                    </Link>
-                  </Button>
+                  <div className="pt-4">
+                    <Button asChild className="w-full gradient-gold-shine hover:shadow-elegant text-accent-foreground shadow-shimmer glossy shimmer relative overflow-hidden rounded-sm">
+                      <Link to="/contact" className="relative z-10">
+                        Book Call <ArrowRight className="ml-2 w-4 h-4" />
+                      </Link>
+                    </Button>
+                  </div>
                 </CardContent>
               </Card>
-            ))}
+              );
+            })}
           </div>
         </div>
       </section>
 
-      {/* Additional Services */}
-      <section className="py-16 md:py-24 bg-muted relative section-transition">
-        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-12 md:mb-16">
-            <h2 className="text-3xl md:text-5xl font-bold mb-4">Additional Capabilities</h2>
-            <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-              We offer a comprehensive suite of services to meet all your business needs
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-            {[
-              "Strategic Planning",
-              "Technology Assessment",
-              "Software Development",
-              "System Integration",
-              "Data Management",
-              "Cybersecurity",
-              "Training & Support",
-              "Ongoing Optimization",
-            ].map((service, index) => (
-              <div
-                key={index}
-                className="gradient-card shadow-soft rounded-lg p-6 text-center hover:shadow-glow transition-flow hover:-translate-y-1 animate-fade-in glow-border"
-                style={{ animationDelay: `${index * 0.05}s` }}
-              >
-                <p className="font-medium text-foreground">{service}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
 
       {/* CTA */}
       <section className="py-16 md:py-24 gradient-hero relative">
-        <div className="absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-muted via-muted/50 to-transparent pointer-events-none" />
         <div className="container mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <h2 className="text-3xl md:text-5xl font-bold text-primary-foreground mb-6">
             Ready to Get Started?
@@ -151,8 +285,8 @@ const Services = () => {
           <p className="text-lg text-primary-foreground/90 mb-8 max-w-2xl mx-auto">
             Contact us today to discuss how we can help transform your business
           </p>
-          <Button asChild size="lg" className="shadow-glow bg-accent hover:bg-accent/90 transition-flow hover:scale-105">
-            <Link to="/contact">
+          <Button asChild size="lg" className="shadow-shimmer gradient-gold-shine hover:shadow-elegant transition-flow hover:scale-105 glossy shimmer relative overflow-hidden">
+            <Link to="/contact" className="relative z-10">
               Schedule a Consultation <ArrowRight className="ml-2 w-5 h-5" />
             </Link>
           </Button>

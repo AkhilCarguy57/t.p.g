@@ -1,0 +1,20 @@
+<svg width="200" height="60" viewBox="0 0 200 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Gold border rectangle -->
+  <rect x="1" y="1" width="198" height="58" rx="4" stroke="#D4AF37" stroke-width="2" fill="none"/>
+  
+  <!-- Abstract globe/graphic element -->
+  <g transform="translate(20, 15)">
+    <!-- Curved lines creating the globe effect -->
+    <path d="M0 25 Q15 20 25 15" stroke="#D4AF37" stroke-width="2" fill="none"/>
+    <path d="M0 30 Q18 25 30 20" stroke="#D4AF37" stroke-width="2" fill="none"/>
+    <path d="M0 35 Q20 30 35 25" stroke="#D4AF37" stroke-width="2" fill="none"/>
+    <path d="M0 40 Q22 35 40 30" stroke="#D4AF37" stroke-width="2" fill="none"/>
+    <path d="M0 45 Q25 40 45 35" stroke="#D4AF37" stroke-width="2" fill="none"/>
+  </g>
+  
+  <!-- THE PERT text -->
+  <text x="70" y="25" font-family="Arial, sans-serif" font-size="16" font-weight="300" fill="#D4AF37" text-transform="uppercase" letter-spacing="1px">THE PERT</text>
+  
+  <!-- GROUP text -->
+  <text x="70" y="45" font-family="Arial, sans-serif" font-size="16" font-weight="300" fill="#D4AF37" text-transform="uppercase" letter-spacing="1px">GROUP</text>
+</svg>

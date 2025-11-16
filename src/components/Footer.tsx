@@ -1,21 +1,28 @@
 import { Link } from "react-router-dom";
 import { Mail, Phone, MapPin } from "lucide-react";
 
+const PERT_GROUP_LOGO_URL = "https://cdn.durable.co/branding/28CaZJhNkBiCPA1VlapAvz7AjOLEjnDJSo5CwD2o9jfbbdpksObkieHA7TMATLF3.png";
+
 const Footer = () => {
   const currentYear = new Date().getFullYear();
 
+  const handleLinkClick = () => {
+    window.scrollTo({ top: 0, left: 0, behavior: "smooth" });
+  };
+
   return (
-    <footer className="bg-primary text-primary-foreground">
+    <footer className="gradient-footer text-primary-foreground">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-16">
         <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
           {/* Company Info */}
           <div className="space-y-4">
-            <div className="flex items-center space-x-2">
-              <div className="w-10 h-10 rounded-lg bg-accent flex items-center justify-center">
-                <span className="text-accent-foreground font-bold text-xl">P</span>
-              </div>
-              <span className="font-semibold text-lg">The Pert Group</span>
-            </div>
+            <Link to="/" onClick={handleLinkClick} className="flex items-center transition-smooth hover:opacity-80">
+              <img
+                src={PERT_GROUP_LOGO_URL}
+                alt="The Pert Group Logo"
+                className="h-12 md:h-16"
+              />
+            </Link>
             <p className="text-sm text-primary-foreground/80">
               Transforming businesses through innovative AI solutions and digital excellence.
             </p>
@@ -26,22 +33,22 @@ const Footer = () => {
             <h3 className="font-semibold mb-4">Quick Links</h3>
             <ul className="space-y-2">
               <li>
-                <Link to="/" className="text-sm text-primary-foreground/80 hover:text-accent transition-smooth">
+                <Link to="/" onClick={handleLinkClick} className="text-sm text-primary-foreground/80 hover:text-accent transition-smooth">
                   Home
                 </Link>
               </li>
               <li>
-                <Link to="/about" className="text-sm text-primary-foreground/80 hover:text-accent transition-smooth">
+                <Link to="/about" onClick={handleLinkClick} className="text-sm text-primary-foreground/80 hover:text-accent transition-smooth">
                   About
                 </Link>
               </li>
               <li>
-                <Link to="/services" className="text-sm text-primary-foreground/80 hover:text-accent transition-smooth">
+                <Link to="/services" onClick={handleLinkClick} className="text-sm text-primary-foreground/80 hover:text-accent transition-smooth">
                   Services
                 </Link>
               </li>
               <li>
-                <Link to="/contact" className="text-sm text-primary-foreground/80 hover:text-accent transition-smooth">
+                <Link to="/contact" onClick={handleLinkClick} className="text-sm text-primary-foreground/80 hover:text-accent transition-smooth">
                   Contact
                 </Link>
               </li>
@@ -65,15 +72,15 @@ const Footer = () => {
             <ul className="space-y-3">
               <li className="flex items-start space-x-3">
                 <MapPin className="w-4 h-4 mt-1 text-accent flex-shrink-0" />
-                <span className="text-sm text-primary-foreground/80">Suwannee, GA</span>
+                <span className="text-sm text-primary-foreground/80">Suwanee, GA</span>
               </li>
               <li className="flex items-start space-x-3">
                 <Phone className="w-4 h-4 mt-1 text-accent flex-shrink-0" />
-                <span className="text-sm text-primary-foreground/80">(555) 123-4567</span>
+                <span className="text-sm text-primary-foreground/80">+1 (470) 780-5107</span>
               </li>
               <li className="flex items-start space-x-3">
                 <Mail className="w-4 h-4 mt-1 text-accent flex-shrink-0" />
-                <span className="text-sm text-primary-foreground/80">info@thepertgroup.com</span>
+                <span className="text-sm text-primary-foreground/80">team@the-pert-group.com</span>
               </li>
             </ul>
           </div>

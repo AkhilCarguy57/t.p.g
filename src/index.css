@@ -45,9 +45,57 @@ All colors MUST be HSL.
 
     --radius: 0.75rem;
 
-    /* Gradients */
-    --gradient-hero: linear-gradient(135deg, hsl(210, 69%, 13%) 0%, hsl(210, 60%, 20%) 100%);
-    --gradient-card: linear-gradient(180deg, hsl(0, 0%, 100%) 0%, hsl(0, 0%, 98%) 100%);
+    /* Gradients - Enhanced for seamless blending */
+    --gradient-hero: linear-gradient(135deg, 
+      hsl(210, 69%, 13%) 0%, 
+      hsl(210, 67%, 15%) 25%,
+      hsl(210, 64%, 17%) 50%,
+      hsl(210, 62%, 18%) 75%,
+      hsl(210, 60%, 20%) 100%);
+    --gradient-card: linear-gradient(180deg, 
+      hsl(0, 0%, 100%) 0%, 
+      hsl(0, 0%, 99.5%) 30%,
+      hsl(0, 0%, 99%) 60%,
+      hsl(0, 0%, 98.5%) 85%,
+      hsl(0, 0%, 98%) 100%);
+    --gradient-header: linear-gradient(180deg, 
+      hsl(0, 0%, 100%) 0%, 
+      hsl(0, 0%, 99.5%) 25%,
+      hsl(0, 0%, 99%) 50%,
+      hsl(0, 0%, 97.5%) 75%,
+      hsl(0, 0%, 96%) 90%,
+      hsl(0, 0%, 95%) 100%);
+    --gradient-footer: linear-gradient(180deg, 
+      hsl(210, 69%, 13%) 0%, 
+      hsl(210, 67%, 15%) 20%,
+      hsl(210, 64%, 17%) 40%,
+      hsl(210, 62%, 19%) 60%,
+      hsl(210, 58%, 21%) 75%,
+      hsl(210, 55%, 23%) 90%,
+      hsl(210, 50%, 25%) 100%);
+    --gradient-shine: linear-gradient(135deg, 
+      hsl(45, 42%, 60%) 0%, 
+      hsl(45, 42%, 58%) 20%,
+      hsl(45, 42%, 55%) 40%,
+      hsl(45, 42%, 52%) 60%,
+      hsl(45, 42%, 49%) 75%,
+      hsl(45, 42%, 45%) 90%,
+      hsl(45, 42%, 40%) 100%);
+    --gradient-gold-shine: linear-gradient(135deg, 
+      hsl(45, 50%, 65%) 0%, 
+      hsl(45, 48%, 62%) 15%,
+      hsl(45, 46%, 58%) 30%,
+      hsl(45, 44%, 54%) 45%,
+      hsl(45, 42%, 51%) 60%,
+      hsl(45, 40%, 47%) 75%,
+      hsl(45, 38%, 43%) 90%,
+      hsl(45, 35%, 40%) 100%);
+    --gradient-glass: linear-gradient(135deg, 
+      hsl(0, 0%, 100% / 0.12) 0%, 
+      hsl(0, 0%, 100% / 0.10) 30%,
+      hsl(0, 0%, 100% / 0.08) 60%,
+      hsl(0, 0%, 100% / 0.06) 85%,
+      hsl(0, 0%, 100% / 0.05) 100%);
     
     /* Shadows */
     --shadow-soft: 0 4px 6px -1px hsl(210 69% 13% / 0.1), 0 2px 4px -1px hsl(210 69% 13% / 0.06);
@@ -56,6 +104,8 @@ All colors MUST be HSL.
     --shadow-gold: 0 4px 20px hsl(45 42% 51% / 0.3);
     --shadow-glow: 0 0 40px hsl(45 42% 51% / 0.4), 0 0 80px hsl(45 42% 51% / 0.2);
     --shadow-glow-soft: 0 0 20px hsl(45 42% 51% / 0.2);
+    --shadow-shimmer: 0 0 30px hsl(45 42% 70% / 0.5), 0 0 60px hsl(45 42% 60% / 0.3);
+    --shadow-elegant: 0 8px 32px hsl(210 69% 13% / 0.12), 0 4px 16px hsl(45 42% 51% / 0.15);
     
     /* Transitions */
     --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
@@ -115,9 +165,30 @@ All colors MUST be HSL.
   .gradient-hero {
     background: var(--gradient-hero);
   }
+
+  /* Enhanced hero overlay for better image blending */
+  .gradient-hero-overlay {
+    background: linear-gradient(135deg, 
+      hsla(210, 69%, 13%, 0.95) 0%, 
+      hsla(210, 68%, 14%, 0.92) 20%,
+      hsla(210, 67%, 15%, 0.88) 35%,
+      hsla(210, 65%, 16%, 0.85) 50%,
+      hsla(210, 64%, 17%, 0.82) 65%,
+      hsla(210, 63%, 18%, 0.88) 80%,
+      hsla(210, 61%, 19%, 0.92) 90%,
+      hsla(210, 60%, 20%, 0.95) 100%);
+  }
   
   .gradient-card {
     background: var(--gradient-card);
+  }
+  
+  .gradient-header {
+    background: var(--gradient-header);
+  }
+  
+  .gradient-footer {
+    background: var(--gradient-footer);
   }
   
   .shadow-soft {
@@ -171,7 +242,12 @@ All colors MUST be HSL.
     inset: -2px;
     border-radius: inherit;
     padding: 2px;
-    background: linear-gradient(135deg, hsl(var(--accent) / 0.5), transparent);
+    background: linear-gradient(135deg, 
+      hsl(var(--accent) / 0.6) 0%,
+      hsl(var(--accent) / 0.5) 30%,
+      hsl(var(--accent) / 0.3) 60%,
+      hsl(var(--accent) / 0.1) 85%,
+      transparent 100%);
     -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
     -webkit-mask-composite: xor;
     mask-composite: exclude;
@@ -183,19 +259,331 @@ All colors MUST be HSL.
     opacity: 1;
   }
   
-  .section-transition {
+
+  /* Shimmer/Shine Effects */
+  .shimmer {
     position: relative;
+    overflow: hidden;
   }
-  
-  .section-transition::before {
+
+  .shimmer::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+      90deg,
+      transparent 0%,
+      transparent 20%,
+      hsl(var(--accent) / 0.15) 40%,
+      hsl(var(--accent) / 0.30) 50%,
+      hsl(var(--accent) / 0.15) 60%,
+      transparent 80%,
+      transparent 100%
+    );
+    animation: shimmer 3s infinite;
+    z-index: 1;
+  }
+
+  @keyframes shimmer {
+    0% {
+      left: -100%;
+    }
+    100% {
+      left: 100%;
+    }
+  }
+
+  .glossy {
+    position: relative;
+    background: linear-gradient(
+      135deg,
+      hsl(0, 0%, 100% / 0.12) 0%,
+      hsl(0, 0%, 100% / 0.08) 25%,
+      transparent 50%,
+      hsl(0, 0%, 0% / 0.03) 75%,
+      hsl(0, 0%, 0% / 0.05) 100%
+    );
+  }
+
+  .glossy::after {
     content: '';
     position: absolute;
     top: 0;
     left: 0;
     right: 0;
-    height: 120px;
-    background: linear-gradient(180deg, hsl(var(--background)) 0%, transparent 100%);
+    height: 50%;
+    background: linear-gradient(
+      180deg,
+      hsl(0, 0%, 100% / 0.25) 0%,
+      hsl(0, 0%, 100% / 0.15) 30%,
+      hsl(0, 0%, 100% / 0.08) 60%,
+      hsl(0, 0%, 100% / 0.03) 85%,
+      transparent 100%
+    );
+    border-radius: inherit;
     pointer-events: none;
-    z-index: 1;
+    z-index: 0;
+  }
+
+  /* Glass Morphism */
+  .glass {
+    background: hsl(0, 0%, 100% / 0.7);
+    backdrop-filter: blur(10px) saturate(180%);
+    -webkit-backdrop-filter: blur(10px) saturate(180%);
+    border: 1px solid hsl(0, 0%, 100% / 0.2);
+  }
+
+  .glass-dark {
+    background: hsl(210, 69%, 13% / 0.7);
+    backdrop-filter: blur(10px) saturate(180%);
+    -webkit-backdrop-filter: blur(10px) saturate(180%);
+    border: 1px solid hsl(0, 0%, 100% / 0.1);
+  }
+
+  /* Elegant Text Effects */
+  .text-glow {
+    text-shadow: 0 0 20px hsl(var(--accent) / 0.5), 0 0 40px hsl(var(--accent) / 0.3);
+  }
+
+  .text-shine {
+    background: linear-gradient(135deg, 
+      hsl(var(--foreground)) 0%, 
+      hsl(var(--foreground) / 0.9) 20%,
+      hsl(var(--accent) / 0.8) 40%,
+      hsl(var(--accent)) 50%,
+      hsl(var(--accent) / 0.8) 60%,
+      hsl(var(--foreground) / 0.9) 80%,
+      hsl(var(--foreground)) 100%);
+    background-size: 200% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: text-shine 3s ease-in-out infinite;
+  }
+
+  @keyframes text-shine {
+    0%, 100% {
+      background-position: 0% 50%;
+    }
+    50% {
+      background-position: 100% 50%;
+    }
+  }
+
+  /* Animated Gradient Background */
+  .gradient-animated {
+    background: linear-gradient(-45deg, 
+      hsl(210, 69%, 13%) 0%,
+      hsl(210, 67%, 15%) 20%,
+      hsl(210, 64%, 17%) 35%,
+      hsl(210, 60%, 20%) 50%,
+      hsl(210, 55%, 25%) 60%,
+      hsl(45, 48%, 45%) 70%,
+      hsl(45, 45%, 48%) 80%,
+      hsl(45, 42%, 51%) 90%,
+      hsl(210, 65%, 16%) 95%,
+      hsl(210, 69%, 13%) 100%);
+    background-size: 400% 400%;
+    animation: gradient-shift 15s ease infinite;
+  }
+
+  @keyframes gradient-shift {
+    0% {
+      background-position: 0% 50%;
+    }
+    50% {
+      background-position: 100% 50%;
+    }
+    100% {
+      background-position: 0% 50%;
+    }
+  }
+
+  /* Sparkle Effect */
+  .sparkle {
+    position: relative;
+  }
+
+  .sparkle::before,
+  .sparkle::after {
+    content: '✦';
+    position: absolute;
+    color: hsl(var(--accent));
+    font-size: 0.5em;
+    opacity: 0;
+    animation: sparkle-float 4s ease-in-out infinite;
+  }
+
+  .sparkle::before {
+    top: 10%;
+    left: 20%;
+    animation-delay: 0s;
+  }
+
+  .sparkle::after {
+    top: 60%;
+    right: 20%;
+    animation-delay: 2s;
+  }
+
+  @keyframes sparkle-float {
+    0%, 100% {
+      opacity: 0;
+      transform: translateY(0) scale(0);
+    }
+    50% {
+      opacity: 1;
+      transform: translateY(-10px) scale(1);
+    }
+  }
+
+  /* Elegant Hover Lift */
+  .hover-lift {
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), 
+                box-shadow 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .hover-lift:hover {
+    transform: translateY(-8px) scale(1.02);
+    box-shadow: var(--shadow-elegant);
+  }
+
+  /* Shiny Border Animation */
+  .border-shine {
+    position: relative;
+    border: 2px solid transparent;
+    background-clip: padding-box;
+  }
+
+  .border-shine::before {
+    content: '';
+    position: absolute;
+    inset: -2px;
+    border-radius: inherit;
+    padding: 2px;
+    background: linear-gradient(135deg, 
+      hsl(var(--accent)) 0%,
+      hsl(var(--accent) / 0.9) 20%,
+      hsl(var(--accent) / 0.6) 40%,
+      hsl(var(--accent) / 0.5) 50%,
+      hsl(var(--accent) / 0.6) 60%,
+      hsl(var(--accent) / 0.9) 80%,
+      hsl(var(--accent)) 100%);
+    background-size: 200% 200%;
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    animation: border-shine-rotate 3s linear infinite;
+    z-index: -1;
+  }
+
+  @keyframes border-shine-rotate {
+    0% {
+      background-position: 0% 50%;
+    }
+    50% {
+      background-position: 100% 50%;
+    }
+    100% {
+      background-position: 0% 50%;
+    }
+  }
+
+  /* Enhanced Glow Border */
+  .glow-border-enhanced {
+    position: relative;
+    border: 1px solid hsl(var(--accent) / 0.3);
+  }
+
+  .glow-border-enhanced::before {
+    content: '';
+    position: absolute;
+    inset: -2px;
+    border-radius: inherit;
+    padding: 2px;
+    background: linear-gradient(135deg, 
+      hsl(var(--accent) / 0.85) 0%,
+      hsl(var(--accent) / 0.70) 20%,
+      hsl(var(--accent) / 0.50) 35%,
+      hsl(var(--accent) / 0.35) 45%,
+      hsl(var(--accent) / 0.25) 50%,
+      hsl(var(--accent) / 0.35) 55%,
+      hsl(var(--accent) / 0.50) 65%,
+      hsl(var(--accent) / 0.70) 80%,
+      hsl(var(--accent) / 0.85) 100%);
+    background-size: 200% 200%;
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    animation: border-glow-pulse 2s ease-in-out infinite;
+  }
+
+  .glow-border-enhanced:hover::before {
+    opacity: 1;
+  }
+
+  @keyframes border-glow-pulse {
+    0%, 100% {
+      background-position: 0% 50%;
+      opacity: 0.6;
+    }
+    50% {
+      background-position: 100% 50%;
+      opacity: 1;
+    }
+  }
+
+  /* Shadow utilities */
+  .shadow-shimmer {
+    box-shadow: var(--shadow-shimmer);
+  }
+
+  .shadow-elegant {
+    box-shadow: var(--shadow-elegant);
+  }
+
+  /* Gradient utilities */
+  .gradient-shine {
+    background: var(--gradient-shine);
+  }
+
+  .gradient-gold-shine {
+    background: var(--gradient-gold-shine);
+  }
+
+  .gradient-glass {
+    background: var(--gradient-glass);
+  }
+
+
+  /* Floating animation */
+  .float {
+    animation: float 6s ease-in-out infinite;
+  }
+
+  @keyframes float {
+    0%, 100% {
+      transform: translateY(0px);
+    }
+    50% {
+      transform: translateY(-20px);
+    }
+  }
+
+  /* Ensure Calendly widgets are interactive */
+  .calendly-inline-widget,
+  .calendly-inline-widget iframe {
+    pointer-events: auto !important;
+    position: relative;
+    z-index: 10;
+  }
+
+  .calendly-inline-widget * {
+    pointer-events: auto !important;
   }
 }
