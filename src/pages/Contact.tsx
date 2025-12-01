@@ -6,7 +6,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Mail, Phone, MapPin, Send, ChevronDown, X, Zap, Shield, Users } from "lucide-react";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 
 
 const services = [
@@ -31,6 +31,22 @@ const services = [
 ];
 
 const Contact = () => {
+  useEffect(() => {
+    document.title = "Contact Us - The Pert Group";
+    const metaDescription = document.querySelector('meta[name="description"]');
+    if (metaDescription) {
+      metaDescription.setAttribute('content', 'Get in touch with The Pert Group. Schedule a consultation to discuss how we can help transform your business with innovative AI and digital transformation solutions.');
+    }
+    const ogTitle = document.querySelector('meta[property="og:title"]');
+    if (ogTitle) {
+      ogTitle.setAttribute('content', 'Contact Us - The Pert Group');
+    }
+    const ogDescription = document.querySelector('meta[property="og:description"]');
+    if (ogDescription) {
+      ogDescription.setAttribute('content', 'Get in touch with The Pert Group. Schedule a consultation to discuss how we can help transform your business with innovative AI and digital transformation solutions.');
+    }
+  }, []);
+
   const [formData, setFormData] = useState({
     firstName: "",
     lastName: "",

@@ -2,8 +2,24 @@ import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { ArrowRight, Sparkles, TrendingUp, Shield, CheckCircle2 } from "lucide-react";
 import StatsSection from "@/components/StatsSection";
+import { useEffect } from "react";
 
 const Home = () => {
+  useEffect(() => {
+    document.title = "The Pert Group - AI Integration & Digital Transformation";
+    const metaDescription = document.querySelector('meta[name="description"]');
+    if (metaDescription) {
+      metaDescription.setAttribute('content', 'Transform your business with innovative AI integration and digital transformation services. Expert consulting for modern businesses.');
+    }
+    const ogTitle = document.querySelector('meta[property="og:title"]');
+    if (ogTitle) {
+      ogTitle.setAttribute('content', 'The Pert Group - AI Integration & Digital Transformation');
+    }
+    const ogDescription = document.querySelector('meta[property="og:description"]');
+    if (ogDescription) {
+      ogDescription.setAttribute('content', 'Transform your business with innovative AI integration and digital transformation services. Expert consulting for modern businesses.');
+    }
+  }, []);
   const features = [
     {
       icon: Sparkles,

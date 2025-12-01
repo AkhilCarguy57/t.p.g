@@ -21,8 +21,24 @@ import {
   Bot, 
   Zap 
 } from "lucide-react";
+import { useEffect } from "react";
 
 const Services = () => {
+  useEffect(() => {
+    document.title = "Our Services - The Pert Group";
+    const metaDescription = document.querySelector('meta[name="description"]');
+    if (metaDescription) {
+      metaDescription.setAttribute('content', 'Comprehensive AI-powered solutions designed to drive innovation, efficiency, and growth. From AI Marketing Ops to Business Infrastructure, we deliver tailored services.');
+    }
+    const ogTitle = document.querySelector('meta[property="og:title"]');
+    if (ogTitle) {
+      ogTitle.setAttribute('content', 'Our Services - The Pert Group');
+    }
+    const ogDescription = document.querySelector('meta[property="og:description"]');
+    if (ogDescription) {
+      ogDescription.setAttribute('content', 'Comprehensive AI-powered solutions designed to drive innovation, efficiency, and growth. From AI Marketing Ops to Business Infrastructure, we deliver tailored services.');
+    }
+  }, []);
   const servicePackages = [
     {
       name: "AI Marketing Ops",

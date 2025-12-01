@@ -3,8 +3,24 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/
 import { Button } from "@/components/ui/button";
 import { Popover, PopoverTrigger, PopoverContent } from "@/components/ui/popover";
 import { CheckCircle2, Linkedin, Mail, ExternalLink } from "lucide-react";
+import { useEffect } from "react";
 
 const About = () => {
+  useEffect(() => {
+    document.title = "About Us - The Pert Group";
+    const metaDescription = document.querySelector('meta[name="description"]');
+    if (metaDescription) {
+      metaDescription.setAttribute('content', 'Learn about The Pert Group - a premier consulting firm specializing in AI integration and digital transformation. Meet our team and discover our mission to empower businesses.');
+    }
+    const ogTitle = document.querySelector('meta[property="og:title"]');
+    if (ogTitle) {
+      ogTitle.setAttribute('content', 'About Us - The Pert Group');
+    }
+    const ogDescription = document.querySelector('meta[property="og:description"]');
+    if (ogDescription) {
+      ogDescription.setAttribute('content', 'Learn about The Pert Group - a premier consulting firm specializing in AI integration and digital transformation. Meet our team and discover our mission to empower businesses.');
+    }
+  }, []);
   const teamMembers = [
     {
       name: "Cohen Pert",
